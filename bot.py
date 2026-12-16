@@ -309,7 +309,7 @@ def main():
                 continue  # أول تشغيل: يسجّل القديم من غير ما يبعته
             title = e.get("title", "")
             body = f"{title} {e.get('summary', '')}"
-            if not match(body, KEYWORDS) or tg_count >= MAX_TG_PER_RUN:
+            if tg_count >= MAX_TG_PER_RUN:
                 continue
             pub = e.get("published_parsed")
             when = ""
