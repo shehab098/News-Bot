@@ -2,7 +2,6 @@ import os, re, json, requests, feedparser
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
-from deep_translator import GoogleTranslator
 
 # ====== إعدادات (عدّل اللي يناسبك) ======
 FEEDS = [
@@ -26,13 +25,6 @@ FB_TOKEN = os.environ.get("FB_TOKEN")
 def match(text, words):
     pattern = r"\b(" + "|".join(map(re.escape, words)) + r")\b"
     return re.search(pattern, text.lower()) is not None
-
-
-def translate(text):
-    try:
-        return GoogleTranslator(source="en", target="ar").translate(text)
-    except Exception:
-        return text
 
 
 def send_tg(text):
@@ -323,11 +315,11 @@ def main():
             when = ""
             if pub:
                 when = f"🕐 {cairo_time(datetime(*pub[:6], tzinfo=ZoneInfo('UTC')))} بتوقيت القاهرة\n"
-            msg = f"📰 {translate(title)}\n\n{title}\n\n{when}{link}"
+            msg = f"📰 {title}\n\n{when}{link}"
             send_tg(msg)
             tg_count += 1
             if match(body, FB_KEYWORDS) and fb_count < MAX_FB_PER_RUN:
-                post_fb(f"📰 {translate(title)}", link)
+                post_fb(f"📰 {title}", link)
                 fb_count += 1
 
     cutoff = (datetime.now(ZoneInfo("UTC")) - timedelta(days=14)).strftime("%Y-%m-%d")
