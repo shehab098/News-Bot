@@ -36,11 +36,12 @@ def translate(text):
 
 
 def send_tg(text):
-    requests.post(
+    r = requests.post(
         f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage",
         data={"chat_id": TG_CHAT, "text": text},
         timeout=20,
     )
+    print("TG:", r.status_code, r.text[:200])
 
 
 def post_fb(text, link):
