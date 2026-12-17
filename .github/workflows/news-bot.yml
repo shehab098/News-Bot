@@ -1,7 +1,7 @@
 name: news-bot
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,8 +16,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install feedparser requests deep-translator
-      - run: python bot.py
+      - run: pip install requests
+      - run: python calendar_bot.py
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT: ${{ secrets.TG_CHAT }}
@@ -26,6 +26,6 @@ jobs:
       - run: |
           git config user.name "news-bot"
           git config user.email "news-bot@users.noreply.github.com"
-          git add seen.json
-          git commit -m "update seen" || true
+          git add state.json
+          git commit -m "update state" || true
           git push
