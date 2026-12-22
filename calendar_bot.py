@@ -11,7 +11,7 @@ FB_TOKEN = os.environ["FB_TOKEN"]
 
 DAYS = ["الاتنين", "التلات", "الأربع", "الخميس", "الجمعة", "السبت", "الأحد"]
 ICON = {"High": "🔴", "Medium": "🟠"}
-
+14: ICON = {"High": "🔴", "Medium": "🟠", "Low": "🟡"})
 
 def send(text, fb=True):
     try:
